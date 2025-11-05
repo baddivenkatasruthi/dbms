@@ -1,0 +1,173 @@
+SUB QUERIES 
+--QUERY INSIDE ANOTHER QUERY 
+--CLASSIFIED INTO 4 MAJOR TYPES 
+SCALAR SUBQUERY
+SINGLW ROW
+MULTIPLE COLUMN
+CO-RELATED 
+-----------------------------
+SCALAR SUBQUERY:(RETURN 1 VALUE AS RESULT)
+==================
+if gives single value as result
+eg:
+===
+	SELECT name FROM employee WHERE salary = (SELECT MAX(salary) FROM employee);
+	SELECT name FROM employee WHERE salary > (SELECT AVG(salary) FROM employee);
+--->leetcode problem:
+==========================
+/* Write your PL/SQL query statement below */
+SELECT customer_id
+FROM customer
+GROUP BY customer_id 
+HAVING COUNT(DISTINCT product_key)=
+(SELECT COUNT(*) FROM product);
+
+SELECT LOCATION_NAME, ATTRACTION_TYPE, POPULARITY_RANK
+FROM TRAVEL_DESTINATIONS
+WHERE ATTRACTION_TYPE IN ('Historical', 'Nature')
+  AND POPULARITY_RANK BETWEEN 5 AND 10;
+------------------------------------------------------
+vowels letter at front in sql:
+============================
+SELECT CITY FROM STATION WHERE CITY LIKE 'a%' OR CITY LIKE 'e%' OR CITY LIKE 'i%' OR CITY LIKE  'u%' OR CITY LIKE 'o%';
+at end:
+======
+SELECT DISTINCT CITY
+FROM STATION
+WHERE CITY LIKE '%a' 
+   OR CITY LIKE '%e' 
+   OR CITY LIKE '%i' 
+   OR CITY LIKE '%o' 
+   OR CITY LIKE '%u' 
+   OR CITY LIKE '%A' 
+   OR CITY LIKE '%E' 
+   OR CITY LIKE '%I' 
+   OR CITY LIKE '%O' 
+   OR CITY LIKE '%U'
+ORDER BY CITY;
+------------------------------------------------------------------------------
+TO _CHar:
+===============\
+SELECT TO_CHAR(date_of_joining,'YYYY') AS year ,
+COUNT(*) AS count FROM employee GROUP BY year;
+
+SELECT TO_CHAR(date_of_joining,'MONTH') AS month ,
+COUNT(*) AS count FROM employee GROUP BY month;
+--------------------------------------------------------
+single column multiple row sub query:(ONLY 1 COL BUT FINDS MULTIPLE ROWS)
+======================================
+SELECT name AS customers FROM customers 
+WHERE id NOT IN 
+(SELECT customerId FROM orders);
+--------------------------------------
+SELECT * FROM TRAVEL_DESTINATIONS WHERE AVERAGE_COST>1500 OR BEST_VISIT_MONTHS LIKE '%December%'; WHERE DECEMBER IN BETWEEN SEPTEMBER-MARCH INCLUFDOING NOT DIRECT
+
+SELECT * FROM TRAVEL_DESTINATIONS WHERE BEST_VISIT_MONTHS <> 'May-September';
+SELECT * FROM ORDERS WHERE ORDERID BETWEEN 1 AND 5;
+SELECT * FROM PKL_TEAMS WHERE FOUNDER NOT LIKE '%Association%';
+SELECT * FROM CRICKET_AUCTION WHERE FINAL_PRICE <> BASE_PRICE*BIDDING_TEAM_COUNT;
+====================================================================================
+3.MCMR (MUTIPLE COL MUL ROW)
+4.CO-RELATED (THE SUBQUERY DEPENDS ONE OR MORE COLS FROM OUTER QUERY)
+==>CTE(COMMOMN TABLE EXPRESSIONS)
+==>fetch first 1 row only in oracle sql
+====>SELECT name,salary FROM employee WHERE department='HR' AND salary =(SELECT MAX(salary) FROM employee WHERE department='HR');
+
+==>mcmr ,corelated,windows functions (rank())
+-------------------------------------------------
+mcmr:
+=======
+mul col mul rows
+mostly this type of query used with in /not operator
+SELECT id,name,salary,department 
+FROM employee 
+WHERE (department,salary) IN 
+(SELECT department, MAX(salary)AS max_salary FROM employee WHERE department IS NOT NULL  GROUP BY department);
+
+SELECT name,age,department 
+FROM employee
+WHERE (department,age) IN 
+(SELECT department, MIN(age)AS youngest FROM employee WHERE department IS NOT NULL  GROUP BY department);
+CO-RELATED:
+============
+A SUBQUERY WHICH DEPENDS ON 1 OR MORE COLS 
+
+SELECT id,name,salary,department FROM employee e WHERE salary =
+(SELECT MAX(salary) FROM 
+employee WHERE department =e.department);
+
+SELECT name,age,department FROM employee e WHERE age=
+(SELECT MIN(age) FROM employee WHERE department =e.department)
+UPDATE AI_TOOLS SET TOOL_NAME=REPLACE(TOOL_NAME,'AI','Artificial Intelligence');
+SELECT TOOL_NAME FROM AI_TOOLS;
+SELECT SUBSTRING(TITLE,-4) FROM ENTERTAINMENT WHERE TYPE
+='Movie';
+---------------------------------------------------
+CTE'S:
+=======
+COMMON TABLE EXPRESSIONS 
+STORE RESULT SET AS INTERMEDIATE
+TABLES (TEMP TABLES) FOR RE USABILITY
+WITH IN THE QUERY
+LIFE TIME OF CTE IS WITHIN THE QUERY
+WITH CTE AS
+WITH hr_employees AS 
+(
+SELECT id,name,department FROM employee WHERE department='HR'
+)
+SELECT department ,COUNT(*) FROM hr_employees 
+GROUP BY department;
+
+WITH employees AS
+(
+SELECT id,name,department FROM employee WHERE department IS NOT NULL
+)
+SELECT department ,COUNT(*) FROM employees
+GROUP BY department;
+
+WITH cte AS
+(
+SELECT department ,COUNT(*) cnt FROM employee
+WHERE department IS NOT NULL
+GROUP BY department
+)
+SELECT department,cnt  FROM cte WHERE 
+cnt=(SELECT MAX(cnt) FROM cte);
+
+SELECT department ,COUNT(*) AS cnt 
+FROM employee 
+WHERE department IS NOT NULL
+GROUP BY department
+HAVING cnt =(SELECT MAX(cnt) FROM 
+(SELECT department,COUNT(*) AS cnt 
+FROM employee 
+WHERE department IS NOT NULL
+GROUP BY department));
+===> no limit for writing no.of queries there to cte
+-----------------------------------------------------------
+LEETCODE :
+SELECT MAX(NUM) AS NUM FROM MYNUMBERS WHERE NUM IN (SELECT NUM FROM MYNUMBERS GROUP BY NUM HAVING COUNT(NUM)=1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

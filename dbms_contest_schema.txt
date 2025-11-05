@@ -1,0 +1,150 @@
+Alright — we’ll go in three steps:
+
+Joins – so you can combine your four tables in meaningful ways.
+
+Queries – to extract useful info from those joins.
+
+Analytics – to run calculations and trends from the joined data.
+
+1️⃣ Joins
+
+Here are some practical joins for your schema.
+
+A. Join contest with question
+SELECT 
+    c.contest_id,
+    c.contest_name,
+    q.question_id,
+    q.title,
+    q.rating
+FROM contest c
+JOIN question q 
+    ON c.contest_id = q.contest_id;
+
+
+Purpose: List all questions per contest with ratings.
+
+B. Join users with submissions
+SELECT 
+    u.user_id,
+    u.username,
+    s.submission_id,
+    s.question_id,
+    s.status
+FROM users u
+JOIN submissions s 
+    ON u.user_id = s.user_id;
+
+
+Purpose: Get every submission by each user.
+
+C. Join question, submissions, and users
+SELECT 
+    u.username,
+    q.title AS question_title,
+    s.status,
+    s.submission_time
+FROM submissions s
+JOIN users u 
+    ON s.user_id = u.user_id
+JOIN question q 
+    ON s.question_id = q.question_id;
+
+
+Purpose: See which user attempted which question and the result.
+
+D. Full Join Across All Four Tables
+SELECT 
+    u.username,
+    c.contest_name,
+    q.title AS question_title,
+    q.rating,
+    s.status,
+    s.submission_time
+FROM submissions s
+JOIN users u 
+    ON s.user_id = u.user_id
+JOIN question q 
+    ON s.question_id = q.question_id
+JOIN contest c 
+    ON q.contest_id = c.contest_id;
+
+
+Purpose: Complete view linking every submission to its user, question, contest, and rating.
+
+2️⃣ Queries After Joining
+1. Count Submissions per Contest
+SELECT 
+    c.contest_name,
+    COUNT(s.submission_id) AS total_submissions
+FROM submissions s
+JOIN question q 
+    ON s.question_id = q.question_id
+JOIN contest c 
+    ON q.contest_id = c.contest_id
+GROUP BY c.contest_name
+ORDER BY total_submissions DESC;
+
+2. Find Most Active Users
+SELECT 
+    u.username,
+    COUNT(s.submission_id) AS attempts
+FROM submissions s
+JOIN users u 
+    ON s.user_id = u.user_id
+GROUP BY u.username
+ORDER BY attempts DESC;
+
+3. Success Rate per User
+SELECT 
+    u.username,
+    ROUND(
+        100.0 * SUM(CASE WHEN s.status = 'Accepted' THEN 1 ELSE 0 END) / COUNT(*), 
+        2
+    ) AS success_rate
+FROM submissions s
+JOIN users u 
+    ON s.user_id = u.user_id
+GROUP BY u.username
+ORDER BY success_rate DESC;
+
+3️⃣ Analytics After Joining
+A. Average Rating of Solved Problems per User
+SELECT 
+    u.username,
+    ROUND(AVG(q.rating), 2) AS avg_solved_rating
+FROM submissions s
+JOIN users u 
+    ON s.user_id = u.user_id
+JOIN question q 
+    ON s.question_id = q.question_id
+WHERE s.status = 'Accepted'
+GROUP BY u.username
+ORDER BY avg_solved_rating DESC;
+
+B. Yearly Contest Activity
+SELECT 
+    EXTRACT(YEAR FROM c.contest_date) AS year,
+    COUNT(DISTINCT s.submission_id) AS total_submissions
+FROM submissions s
+JOIN question q 
+    ON s.question_id = q.question_id
+JOIN contest c 
+    ON q.contest_id = c.contest_id
+GROUP BY EXTRACT(YEAR FROM c.contest_date)
+ORDER BY year;
+
+C. Hardest Questions (Lowest Acceptance Rate)
+SELECT 
+    q.title,
+    COUNT(*) AS total_attempts,
+    SUM(CASE WHEN s.status = 'Accepted' THEN 1 ELSE 0 END) AS total_solved,
+    ROUND(
+        100.0 * SUM(CASE WHEN s.status = 'Accepted' THEN 1 ELSE 0 END) / COUNT(*), 
+        2
+    ) AS acceptance_rate
+FROM submissions s
+JOIN question q 
+    ON s.question_id = q.question_id
+GROUP BY q.title
+ORDER BY acceptance_rate ASC;

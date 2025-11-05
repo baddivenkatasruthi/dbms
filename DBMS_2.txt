@@ -1,0 +1,185 @@
+----------------------Day-1:----------------------
+1.DDL Commands
+NUMBER(P,S)
+===========
+P->PRECISION:HOW MANY TOTAL SIGNIFICANT DIGITS THE NUMBER CAN HAVE.
+--> IT INCLUDE DIGITD BEFORE DECIMAL POINT AND AFTER DECIMAL POINT TOO
+SCALE : HOW MANY SIGNIFICANT DIGITS THE NUMBER SHOULD CONTAIN AFTER POINT
+EG:SALARY OF A PERSON=15000.50->NUMBER
+NUMBER(7,2)
+P-->7
+s-->2
+LEFT OF POINT-->5
+FORMULA FOR  FINFDING VALUE WHAT IS THE MAX NUMBER DIGITS WE CAN HAVE BEFORE DECIMAL POINT (P-S)
+DATE:
+===========
+'YYYY-MM-DD'--/> DATA TYPE DATE
+1.NLS_DATE_FORMAT_PARAMETES MY SYSTEM DOESNT HAVE
+COMMAND TO FIND CURRENT SESSION'S NLS DATE FORMAT
+SELECT Value 
+FROM nls_session_parameters
+WHERE parameter='NLS_DATE_FORMAT';----> IT GAVE DD-MON--RR
+DD-DATE FROM 1 TO 31
+MON -MEANS FIRST 3 LETTERS OF MOONTH LIKE JAN
+RR LAST 2 DIGITS OF YEAR
+-----------------------------
+2.USING TO_DATE() FUNCTION:
+====================
+TO_DATE('10=08-2024','DD-MM-YYYY')  OR 2023-09-10 AS YYYY-MM-DD
+-------------------------------------------------------------------------------------------***2.DML Commands:
+INSERT INTO data(id,name) VALUES(1,'Bob');  -> this format to insert some of only data types
+UPDATE:
+=======
+COMMAND IS USED TO MAKE CHANGES TO THE EXISTING DATA
+SYNTAX: UPDATE table_name SET coumn_name = value
+--WHERE CLASS ONLY WHICH CELL U WANT TO SPECIFYICALLY ADD
+UPDATE data SET email_id='alice@gamil.com';
+UPDATE data SET email_id = 'bob@gamil.com' WHERE id=2;
+------------------------------------------------------------------
+DELETE COMMAND:
+DELETE FROM table_name WHERE column_name = Value(like id=1)=>it delete items with id =1\
+***********************************************************************************
+-------------------------------Day-2:-----------------------------------------
+**************************************************************************************
+Integrity constraints:
+----------------------
+the constraints made for maintaining data integrity across your tables.
+list of constraits :
+===================
+1.not null
+2,unique
+3.check
+4.primary key
+5.foreign key
+column property : default
+--------------------------------------------------
+1.NOT NULL:doesnt allow null values under the column specified as not null.
+EG: NAME VARCHAR2(50) NOT NULL
+2.unique:any column that is set to unique
+cannot contain duplicates values
+eG:email VARCHAR2(50) UNIQUE; NOT SUGGESTED LIKE COLMUNS GENDER
+---> IT IS NOT NULL SO NOT MANDATAORY MATTER TO FILL BUT IF WRONG THEN ERROR
+COMNBINATION OF UNIQUE AND NOT NULL also ok **
+=======================================
+EG: NAME VARCHAR2(50) UNIQUE NOT NULL;
+3.CHECK-USED ToCHECK A CONDTIONS BEFORE PERFORMING INSERT/UPDATE OPERATIONS ON THE SPECIFIED COLUMN
+-->ENSURES THAT THE DATA IS NOT INSERTED/UPDATED 
+IF THE SPECIFIED CONDITION IS VIOLATED
+4.PRIMARY KEY:
+COMES TWO cSTRAINS INCUDED(NOT NULL+UNQUE);
+EG:EMPLOYEE ID, EMAILS
+doesn't allow duplicate
+
+CONSTRAINT pk_emp PRIMARY KEY(S_id);
+at down of that table after e_id written
+----> CONSTRAINT CONSTRAINT_NAME KEYWORD ORIGINAL_CON
+
+SYNTAX FOR DROPPING CONSTRAINT
+-->ALTER TABLE table_name DROP CONSTRAINT CON_NAME;
+--------------------------------------------------------
+***command to check what are constraits
+added to column in a particular table
+SELECT constraint_name
+FROM user_constraints
+WHERE table_name='that specific table_name);
+alter command to drop constrait
+-----
+SELECT constraint_name, constraint_type
+FROM user_constraints
+WHERE table_name='CONVEY';
+-------------------------------------------------
+SELECT column_name, nullable
+FROM user_tab_columns
+WHERE table_name = 'EMPLOYS';
+ 
+* TO SEE NOT NULL CONSTRAINT*
+--------------------------------------
+5.foreign key:it is a column in a table that represents entire another table
+THIS IS CALLED REFENCING 
+HOW WE WILL MAKE AMATCH BY JOINS
+IF THERE IS INFORMATION IN ANOTHER TABLE ONLY U CAN WRITE IN COLUMN OF MAIN TABLE
+column_name datatype REFERENCES other table_name(that col name);
+BOTH TABLES SHOULD BE PRESENT AND CIL_NAM ESHOULD BE CORECT
+------------------------------------------------------------------------------
+where
+=====
+to see how to use select in different
+--> way of using where clause
+---> using select to select derived columns,THEY WIILL BE WRITTEN ON ONE OF EXISTING COL ONLY
+EG:SELECT ID,NAME,AGE FROM STUDENT;
+EG:SELECT ID,NAME,AGE,AGE+4 FROM STUDENT;
+-->ALIAS NAMES TO DERIVED COL
+EG:SELECT ID,NAME,AGE,AGE+4 AS NEW_AGE  FROM STUDENT; THIS IS NOT NEW COL JUST A PROJECTION
+
+SELECT *FROM STUDENT 
+WHERE BRANCH='CSE';
+
+SELECT *FROM STUDENT 
+WHERE BRANCH='CSE' AND COLLEGE='AEC';
+
+SELECT *FROM STUDENT 
+WHERE BRANCH='CSE' OR COLLEGE='AEC';
+
+--->TO SEE DATA WHO JOINED AFTER'01-01-2020'
+SELECT*FROM student WHERE enrollment_date>TO_DATE('01-01-2020','DD-MM-YYYY');
+
+
+------------------------------------------------
+-->nulls cant be compared using equals symbol
+--> to compare nulls you need to use is/is not
+                                     ---------
+SELECT*FROM student WHERE age IS NOT NULL;
+=================================
+FROM OR from same 
+=========================
+IN JUST WORKS AS OR
+SELECT * FROM STUDENT WHERE BRANCH IN('CSE','DS');
+SELECT * FROM STUDENT WHERE FEE>=100000 AND FEE<=150000;
+SELECT * FROM STUDENT WHERE FEE BETWEEN 100000 AND 150000;
+SELECT ID,NAME,AGE,DATE_OF_ADMISSION FROM STUDENT WHERE DATE_OF_ADMISSION<'2023-01-01';
+SELECT ID,NAME,AGE,DATE_OF_ADMISSION FROM STUDENT WHERE DATE_OF_ADMISSION< TO_DATE('2023-01-01','YYYY-MM-DD');
+----------------------------------------------------------------------
+CASE:
+====
+IT IS USED TO PERFORM CONDITIONAL LOGICS ON UPDATEAND SELECT
+WHEN-----THEN
+SYNTAX: OF SIMPLE CASE
+======
+CASE COLUMN_NAME
+WHEN VALUE1 THEN RESULT1
+WHEN VALUE1 THEN RESULT2
+'''''
+'''''''''
+ELSE DEFAULT RESULT
+END;
+-------------
+SELECT ID,NAME,BRANCH,
+CASE BRANCH
+WHEN'CSE' THEN 'COMPUTER SCIENCE'
+WHEN 'DS' THEN 'DATA SCIENCE'
+ELSE 'OTHER BRANCH'
+END AS BRANCH_FULLFORM
+FROM STUDENT;
+
+----------------------OR-------------
+SELECT ID,NAME,BRANCH,FEE,
+CASE
+WHEN FEE>=150000 THEN 'HIGH'
+WHEN FEE>=10000 THEN 'MEDIUM'
+ELSE 'LOW'
+END AS FEE_STATUS
+FROM STUDENT;
+-----------------------------NULL T NOT DISPALY IFNULL OR NVL------
+SELECT C.CUSTOMERNAME,
+       IFNULL(O.ORDERID, '') AS ORDERID
+FROM   CUSTOMERS C
+LEFT JOIN ORDERS O
+       ON C.CUSTOMERID = O.CUSTOMERID
+ORDER BY C.CUSTOMERNAME ASC;
+----------------------NULL WITH ASC AT LAST -------\
+SELECT IFNULL(O.ORDERID, '') AS ORDERID,
+       C.CUSTOMERNAME
+FROM CUSTOMERS C 
+LEFT JOIN ORDERS O 
+       ON C.CUSTOMERID = O.CUSTOMERID
+ORDER BY (O.ORDERID IS NULL) ASC, O.ORDERID ASC;

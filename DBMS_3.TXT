@@ -1,0 +1,459 @@
+*when u open file in sql developer once run script then all queries*
+UPDATE:--->TASKS
+======
+1.UPDATE EMPLOYEE SET AGE=34 WHERE ID=1;
+2.UPDATE EMPLOYEE SET DEPARTMENT='SWE' WHERE DEPARTMENT='SW';
+3.UPDATE EMPLOYEE SET SALARY=SALARY+2000 WHERE DEPARTMENT='OPERATIONS' AND SALARY<40000;
+4.UPDATE EMPLOYEE SET AGE=21 WHERE AGE IS NULL;
+5.UPDATE EMPLOYEE SET EMAIL='hr_dummy@example.com' WHERE DEPARTMENT='HR' AND EMAIL IS NULL;
+6.UPDATE EMPLOYEE SET SALARY = 
+CASE
+	WHEN DEPARTMENT = 'HR' THEN SALARY * 1.10
+	WHEN DEPARTMENT = 'SWE' THEN SALARY * 1.20
+	WHEN DEPARTMENT	= 'OPERATIONS' THEN SALARY * 1.15
+	WHEN DEPARTMENT = ' TESTING' THEN SALARY * 1.08
+END;
+--------------------------------------------------------------------------------
+CLAUSE:
+========
+1.DISTINCT: IS USED TO GET DISTINCT VALUES FROM SINGLE COL OR MULTIPLE COLS
+SINGLE COL:
+===========
+SELECT DISTINCT DEPARTMENTS FROM EMPLOYEE;
+************************************
+MULTIPLE COL:
+=========
+MAKE SURE THE COMBINATION OF COLS ,USED IS NEVER REPEATED INTERMS OF DATA
+SELECT DISTINCT DEPARTMENT ,AGE FROM EMPLOYEE;
+-----------------------------------------------------------------------------------
+2.IN:
+=====
+USED TO CHECK WHETHER A VALUE IS PART OF 
+COLLECTION OF VALUES IN COMPARISON 
+IT OFTEN SERVES AS ALTERNATIVE for logical ORs
+
+SELECT * FROM EMPLOYEE
+WHERE DEPARTMENT ='HR' OR DEEPARTMENT ='SW';
+
+ OR
+------- INCLUSIVE CALLED FOR IN-----------
+SELECT * FROM EMPLOYEE
+WHERE DEPARTMENT IN('HR','SW');
+
+------- EXCLUSION CALLED FOR IN-----------
+SELECT * FROM EMPLOYEE
+WHERE DEPARTMENT NOT IN ('HR','SW');
+---------------------------------------------------------
+3.ORDER BY:
+=============
+ORDER BY IS USED TO ORDER THE DATA IN EITHER ASCENDING OR DESCENDING
+BASED ON 1 COL OR MULTIPLE COL
+BY DEFAULT ORDER BY IRDERS THE DATA IN ASCENDING ORDER ONLY , ASC BUT NO NEED 
+DESCENDOING ORDER REQUIRES AN EXPLICIT MENTION OF DESC KEYWORD
+IN ASCENDING NULLS COMES LAST FOR DESCENDING COMES FIRST
+
+SELECT * FROM EMPLOYEES 
+ORDER BY AGE;
+--- U CAN APPLY ON ANY COL ,DATES ALSO ,NAMES ,DEPARTMENT
+----> STRING COMPARISION BASED ON ASCII VALUES
+
+
+(;;;;;)SELECT NAME FROM EMPLOYEE 
+ WHERE SALARY >2000 AND MONTHS<10 ORDER BY EMPLOYEE_ID; 
+
+
+
+- ORDER BY
+-- ORDER BY used to order the data
+-- in either ASCENDING or DESCENDING
+-- based on 1 column or multiple columns
+-- By default order by orders the data
+-- in ASCending order only
+-- DESCending order requires an explicit mention
+-- of DESC keyword
+-- ASC NULLs come last
+-- DESC NULLs come first
+
+
+
+SELECT * FROM EMPLOYEES 
+ORDER BY AGE DESC
+NULL LAST ;--> EVEN DESCENDING
+--------------------------------------------------------------------
+MULTIPLE ORDER BY:
+=================
+USAGE OF MULTIPLE COLS IN ORDER BY
+LEADS TO BREAK THE TIES
+
+SELECT ID,NAME,AGE,DEPARTMENT
+FROM EMPLOYEE ORDER BY SALARY DESC , AGE,DEPARTMENT DESC ;
+1 TIE TRIES TO BREAK WITH 2ND COL AND AGAIN REMAINING COLS
+
+----------------------------------------------------
+AGGREGATE 
+========
+USED TO FIND THE MAX(),MIN(),AVG(),SUM(),COUNT()
+OF COL DATA
+1.SUM()-USED TO FIND SUM OF ALL VALUES , PRESENT UNDER A COL ,WORKS ON NUMERIC ONLY 
+
+SELECT SUM(SALARY) FROM EMPLOYEE;
+IF ANY DEPARTMENT MEANS
+SELECT SUM(SALARY) FROM EMPLOYEE WHERE DEPARTMENT='HR';
+
+
+2.COUNT()-IS USED TO GIVE HO MANY 
+SELECT COUNT(DEPARTMENT) FROM EMPLOYEE WHERE DEPARTMENT='HR';
+---USING COUNT WITH COL NAMES DOESNT COUNT NULLS;EXCLUDES NULL
+-->COUNT(*) : IT COUNTS NULL ALSO;INCLUDES NULL
+
+
+SELeCT COUNT(GENDER),COUNT(AGE) FROM EMPLOYEE;
+---------------------------------------------------------------------------
+SELECT COUNT(*) FROM EMPLOYEE WHERE gender = 'Female' AND department='Operations';
+SELECT gender FROM EMPLOYEE WHERE GENDER='Female' AND DEPARTMENT='OPERATIONS';
+SELECT COUNT(*) FROM employee WHERE email IS NULL;
+SELECT COUNT(*) FROM employee WHERE department ='Testing' AND date_of_joining>TO_DATE('2019-07-12', 'YYYY-MM-DD');
+****************************check syntax only query capital not all , name,cols,table********************
+---------------------------------------------------------------------------
+
+avg,min,max:
+avg works on numeric values,minmax works on string ,dates also
+
+SELECT AVG(SALARY),MIN(SALARY),MAX(SALARY) FROM EMPLOYEE WHERE GENDER='FEMALE';
+
+SELECT MAX(SALARY)-MIN(SALARY) AS SAL_DIFF FROM EMPLOYEE;
+
+SELECT MAX(NAME) FROM EMPLOYEE;-->NAME WITH LETTER Z
+SELECT MIN MEANS --> A 
+SELECT MAX(DATE_OF_JOINING) FROM EMPLOYEE; WHO JOINED ON THAT DATE CANT BE TELL , RECENT DATE OF JOINING OF EMPLOEYEE
+MIN ---> FOR OLDEST DATE OF JOINING
+
+SELECT MAX(name) FROM employee WHERE department='HR';
+
+
+-->ROUND(AVGG(AGE)) or ROUND(AVGG(AGE),1) (value to round it off)--- ROUND IT OFF
+
+-----------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+GROUP BY:
+=========
+USED TO GROUP DATA BASED ON EITHER ONE COL OR MULTIPLE COL 
+--> MOSTLY GROUP BY USED BY AGGREGATE FUNCTIONS
+SELECT DEPARTMENT,COUNT(*) AS EMP_COUNT FROM EMPLOYEE GROUP BY DEPARTMENY;
+
+
+SELECT department, COUNT(*) AS emp_count FROM employee GROUP BY department;
+SELECT gender ,COUNT(gender) AS emp_count FROM employee GROUP BY gender;
+
+**all the cols used in select statement of a group by question must also be used in group by or must be aggregated
+
+SELECT DEPARTMENT ,MAX(SALRY),MIN(SALARY),SUM(SALARY) FROM EMPLOYEE GROUP BY DEPARTMENT;
+
+
+SELECT gender,MAX(age),MIN(date_of_joining),SUM(salary) FROM employee GROUP BY gender;
+
+---> where+group by AND WHERE +ORDER BY -------
+=================================================================
+ ****(SELECT +AGGREGATE+FROM+WHERE+GROUP BY + ORDER BY)*****
+==================================================================
+
+SELECT department,COUNT(*) AS emp_cnt 
+FROM employee
+WHERE salary>60000 
+GROUP BY department ORDER BY emp_cnt;
+
+------------------------------------------------------------------------------------------
+GROUP BY ON MULTIPLE COLS:
+=========================
+SELECT DEPARTMENT ,age,GENDER,COUNT(*) FROM EMPLOYEE GROUP BY DEPARTMENT,GENDER,age;
+
+-------------------------------------------------------------------------------------------HAVING:
+=======
+HAVING  LIKE WHAT WHERE DOES  TO INDIVIDUALS 
+IT IS USED TO FILTER THE GROUP
+WHEEIS USED TO FILTER THE ROWS
+
+
+GROUP BY + HAVING(IN PLACE OF WHERE ) GROUP BY WORKS ON WHERE NOT WHERE ON GROUP BY
+
+1.SELECT
+2.FROM
+3.WHERE
+4.ORDER BY
+5.GROUP BY
+6.HAVING
+
+===> SELECT -> FROM -> WHERE -> GROUP BY -> HAVING-> ORDER BY
+
+
+SELECT department,COUNT(*) A emp_cnt
+FROM employee
+GROUP BY department
+HAVING emp_cnt>27;
+
+
+SELECT Department,
+       CAST(ROUND(AVG(Salary), 1) AS DECIMAL(10,1)) AS AverageSalary
+FROM Employees
+GROUP BY Department;
+
+SELECT Department,
+FORMAT((AVG(Salary),1) FOR 560000.0
+
+FORMAT((AVG(Salary)) ITS ORIGINAL VALUE WITHOUT ROUND OR ONLY DIDGIT WITH DIGIT AND DECIMAL
+SELECT Department,
+PRINTF('%.1f',AVG(Salary))
+
+SELECT DEPARTMENT,FORMAT(AVG(SALARY),1) AS AVERAGESALARY 
+FROM EMPLOYEES
+GROUP BY DEPARTMENT
+HAVING COUNT(EMPLOYEEID)>2;
+
+SELECT DEPARTMENT,COUNT(EMPLOYEEID) AS HIRECOUNT
+FROM EMPLOYEES
+WHERE HIREDATE>'2020-01-01'
+GROUP BY DEPARTMENT
+HAVING COUNT(EMPLOYEEID)>1;
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------JOINS::
+=========
+JOINS ARE USED TO COMBINE 2 OR MORE TABLES BASED ON JOIN CONDITION 
+WHY DO I HAVE TO JOIN TABLES?
+DUE TO DATA DUPLICATION OR REDUNDANCY
+
+TYPES OF JOINS-6 TYPES
+1.INNER JOIN
+2.OUTER JOIN-3 TYPES
+-->LEFT OUTER
+-->RIGHT
+-->FULL OUTER
+3.SELF
+4.THETA
+5.CROSS
+6.NATURAL
+-------------------------------------------------------------------------------------------
+1.INNER JOIN:
+=============
+COMBINES ROWS FROM 2 TABLES ONLY WHERE THE JOIN CONDITION IS EVALUATED TO TRUE
+
+SYNTAX:
+======
+SELECT COL1,COL2,...........FROM 
+TABLE1 JOIN TABLE2
+ON TABLE1.SOME_COL_NAME=TABLE2.SOME_COL2_NAME;
+
+EG:
+===
+SELECT E.EMP_ID,E.NAME,D.DEPT_NAME OR EMP_ID,NAME,DEPAT_NAME 
+FROM
+EMPLOYEE E 
+JOIN 
+DEPARTMENT D
+ON E.D_ID=D.DEPT_ID;
+
+E,D ARE ALISAING NAMES FOR LESS EFFORT TO WRITE WHOLE NAME 
+WE WRITING BECAUSE WHICH TABLE COL BELONG
+
+joins:
+-->names of tables
+-->names of cols sharing same or common  values
+
+
+SELECT d.dept_name,COUNT(e.emp_id)
+FROM
+employee e 
+JOIN 
+department d
+ON e.d_id=d.dept_id
+group by d.dept_name;
+
+-----> ORDER OF TABLE : JOIN + GROUP BY + ORDER BY
+
+BY DEFAULT KEYWORD OF INNER JOIN IS JOIN
+--> ONLY BRINGS ROWS THAT ARE MATCHED TO ACCORDING TO JOIN CONDITION
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------2.OUTER
+--------
+1.LEFT OUTER:
+==============
+RETRIEVES ALL ROWS FROM LEFT TABLE AND MATCHING ROWS FROM THE RIGHT TABLE .IF THERE IS NO MATCH , NULL IS RETURNED FOR THE RIGHT TABLE
+
+
+SYNTAX:
+======
+SELECT E.EMP_ID,E.NAME,D.DEPT_NAME OR EMP_ID,NAME,DEPAT_NAME 
+FROM
+EMPLOYEE E 
+LEFT JOIN 
+DEPARTMENT D
+ON E.D_ID=D.DEPT_ID;
+
+EG:
+===
+SELECT * FROM
+employee e
+LEFT JOIN
+department d
+ON e.d_id=d.dept_id;
+
+OR            THE TABLE WHICH SAME COME OR ELAS NULLS
+
+
+SELECT * FROM
+department d
+LEFT JOIN
+employee e
+ON e.d_id=d.dept_id;
+
+--------------------leet code-------------
+SELECT c.name AS Customers
+FROM
+Customers c
+LEFT JOIN 
+orders d
+ON c.id=d.customerID
+WHERE d.customerID IS NULL;
+
+SELECT e.name,b.bonus
+FROM
+Employee e
+LEFT JOIN
+Bonus b
+ON e.empID=b.empID
+WHERE b.bonus<1000 OR b.bonus IS NULL;
+----------------------------------------------------------------------------------------
+2.right OUTER:
+==============
+RETRIEVES ALL ROWS FROM RIGHT TABLE AND MATCHING ROWS FROM THE LEFT TABLE .IF THERE IS NO MATCH , NULL IS RETURNED FOR THE LEFT TABLE
+
+SYNTAX:
+======
+SELECT E.EMP_ID,E.NAME,D.DEPT_NAME OR EMP_ID,NAME,DEPAT_NAME 
+FROM
+EMPLOYEE E 
+RIGHT JOIN 
+DEPARTMENT D
+ON E.D_ID=D.DEPT_ID;
+
+EG:
+===
+
+SELECT * FROM
+employee e
+RIGHT JOIN
+department d
+ON e.d_id=d.dept_id;
+
+-------------------------------------------------------------------------
+3.FULL OUTER: COMBINATION OF LEFT AND RIGHT JOIN
+============
+SYNTAX:
+======
+SELECT E.EMP_ID,E.NAME,D.DEPT_NAME OR EMP_ID,NAME,DEPAT_NAME 
+FROM
+EMPLOYEE E 
+FULL OUTER JOIN 
+DEPARTMENT D
+ON E.D_ID=D.DEPT_ID;
+-------------------------------------------------------------------------------------------
+self join:
+==========
+a table IS JOINED ITSELF .
+USEFUL FOR HIERATRCHIACAL OR PARENT - CHILD RELATIONSHIPS.
+SELF JOIN IS WRITTEN WITH NORMAL JOIN KEYWORD ONLY
+
+BUT INSTEAD OF USING 2 DIFFERENT TABLES WE USE 1 TABLE WITH DIFFERENT ALIAS NAMES
+
+SYNTAX:
+======
+SELECT
+p1.pro_id AS professor_id,
+p1.name AS professor_name,
+p2.pro_id AS hod_id,
+p2.name AS hod_name
+FROM
+professor p1
+JOIN
+professor p2
+ON p1.hod_id=p2.pro_id;
+-------------------------------------------------------------------------------------------
+THETAA JOIN:
+===========
+IS A TYPE OF JOIN IN SQL WHERE THE CONDITION COMPARED BETWEEN  2 TABLES WITH SYMOLS OTHER THAN "=" LIKE ">","<"
+
+
+EQUI JOINS : IF WE USE "=" SYMBOL IN CONDITONS
+
+
+SYNTAX:
+=====
+SELECT 
+w.worker_id,w.name,w.salary,p.grade
+FROM
+worker w
+JOIN 
+payment p
+ON 
+w.salary>=p.min_salary
+AND
+w.salary<=p.max_salary;
+
+
+
+HACKERRANK
+SELECT 
+CASE 
+    WHEN G.GRADE > 7 THEN S.NAME
+    ELSE NULL       
+END,G.GRADE,S.MARKS
+FROM
+STUDENTS S
+JOIN 
+GRADES G 
+ON
+S.MARKS>=G.MIN_MARK
+AND
+S.MARKS<=G.MAX_MARK
+
+OR)) (S.MARKS BETWEEN G.MIN_MARK AND G.MAX.MAX_MARK)
+
+
+ORDER BY G.GRADE DESC,S.NAME ASC;
+
+-------------------------------------------------------------------------------------------
+3 TABLLE JOIN:
+===============
+
+SELECT * FROM
+INTERN I JOIN PROJECTS P ON I.P_ID=P.PROJECT_ID
+JOIN CLIENT C 
+ON P.C_ID =C.CLIENT_ID;
+
+
+SLECT C.CILINEN_ID COUNT(*)
+ AS IN_COUNT FROM
+INTERN I JOIN PROJECTS P ON I.P_ID=P.PROJECT_ID
+JOIN CLIENT C 
+ON P.C_ID =C.CLIENT_ID
+GROUP BY C.CLIENT;
+**************************
+DML(UPDATE)
+WHERE 
+IN
+NOT
+DISTINCT
+ORDER BY
+GROUP BY
+HAVING
+JOINS
+----------------------------
+SELECT SUM(PARKING_CAPACITY)*1.0/COUNT(PARKING_CAPACITY) 
+FROM SHOPPING_MALLS 
+WHERE ESTABLISHED_YEAR >2000;
+----------------------------------------------------------
+SELECT LOCATION,PARKING_CAPACITY AS AVG_PARKING_CAPACITY
+FROM SHOPPING_MALLS
+WHERE PARKING_CAPACITY > (
+    SELECT SUM(PARKING_CAPACITY)*1.0/COUNT(PARKING_CAPACITY)
+    FROM SHOPPING_MALLS);
+
+
+

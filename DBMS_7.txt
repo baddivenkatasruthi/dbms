@@ -1,0 +1,63 @@
+set operators:
+=================
+1.u need to ensure both queries have same no. of cols
+2.CORRESPONDING COLS SHOULD CONTAIN COMPATIBLE DATA TYPES
+3.THE COL NAMES IN THE RESULT SET OBTAINED BY SET OPERATION WILL COME FROM FIRST OPEARATION 
+SELECT C_NAME FROM CITIES
+SET OPERATOR 
+SELECT CITY_NAME FROM CITY;
+UNION,UNION ALL,INTEERSECT ,MINUS
+POWER()
+ASCII()
+CHR()
+--------------------------------
+window functons
+RANKING FUNCTIONS
+RANK(),DENSE_RANK()
+SELECT id,name ,salary ,
+RANK() OVER(ORDER BY salary DESC) AS rnk
+FROM employee
+WHERE salary IS NOT NULL;
+
+DENSE_RANK() OVER([PARTITION BY][ORDER BY])
+
+SELECT id,name ,salary ,
+DENSE_RANK() OVER(ORDER BY salary DESC) AS rnk
+FROM employee
+WHERE salary IS NOT NULL;
+--> ORDER BY ANY NO.OF COLS  
+
+leetcode:
+=========
+/* Write your PL/SQL query statement below */
+WITH cte AS 
+(
+    SELECT e.id,e.name AS Employee ,e.salary AS Salary ,d.name AS Department ,
+    DENSE_RANK() OVER(PARTITION BY d.id ORDER BY e.salary DESC) AS Rank 
+    FROM 
+    employee e JOIN department d 
+    ON e.departmentid=d.id
+)
+SELECT department,employee,salary FROM cte WHERE rank<=3;
+
+AGGREGATE WINDOW 
+VALUE WINDOW
+==================
+thub sat exam:
+==============
+SELECT SUM(CASE WHEN gender='Male' THEN salary END)
+FROM employee;
+
+select abs(sum(case
+	when gender='Male' then salary
+	when gender='Female' then -salary
+end
+))
+from employee
+
+select user_id,count(*) as total_submissions,conut(case when status='Success' then 1 end),
+sum(case when status='Success' 
+then minute_of_submission else 0 end) as penalty 
+from submissions 
+group by user/_id;
+select * from submisssions where user_id=4;

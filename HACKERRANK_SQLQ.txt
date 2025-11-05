@@ -1,0 +1,18 @@
+WITH cte AS
+(
+SELECT 
+h.hacker_id AS hacker ,
+h.name AS hacker_name,
+s.chhallenge_id AS challenge,
+MAX(s.score) AS max_score FROM
+hackers h
+JOIN 
+submissions s
+ON h.hacker_id=s.hacker_id
+GROUP BY h.hacker_id,h.name,s.challenge_id
+)
+SELECT hacker,hacker_name,SUM(max_score) AS total_score
+FROM cte
+GROUP  BY hacker,hacker_name
+HAVING SUM(max_score)>0
+ORDER BY total_score DESC,hacker ASC;

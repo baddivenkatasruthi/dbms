@@ -1,0 +1,156 @@
+DBMS-week-1: 
+ ******************************* Day-1:*******************************
+$$$$$ IF U HAVE A TABLE ALREADY EXISTED FIRST DROP IT $$$$
+......................................................................
+SQL-Structured query Language , declarative language(using commands) , used in rdbms to communicate language in  database, not procedure.
+..............................................
+1.Learn through oracle data base,
+but they are my SQL , postgre SQL ,SQL server these are called relational SQL.
+
+*data base lets u store data permanently and 
+1.also retrieve data effectively , for analytics.
+2.prefers this than spread sheet
+** Systems build to efficiently manage and organise data base.
+DBMS--> 60% theory 
+40%--->SQL
+
+
+*2 types of data base
+
+1.RDBMS(relational): Data stored in form of tables and also used to connect multiple tables not in spread sheet (This sem)
+MY SQL
+ORACLE
+SQL server
+Postgre
+DynamoDB   
+
+2. No SQL data base
+
+Software required:
+oracle
+vscode extension for oracle sql developer
+oracle sql developer , jdk 17included
+oracle SQL server 
+
+..................
+ctrl+enter to run
+*******************************************************
+.............................Day-(2,3):...................
+**************************************************************
+relations data base:
+stores data in form of tables.
+
+
+SQL Commands:
+===============
+1.DDL COOMANDS
+Data Definition Language
+These commands help us at a table level (maybe modifications).
+
+CARD-T
+CREATE--->Is used to create database object.
+*****************************************************************************
+--------------------------CREATE SYNTAX------------
+VARCHAR2(n)-->n-NO OF CHARACTERS
+NUMBER--->int , float 
+FIRST VARAIABLE NAME THEN DATA TYPE
+CREATE TABLE table_name(field_name1 datatype,field_name2 datatype);
+ex:
+CREATE TABLE employee(emp_id NUMBER, name VARCHAR2(50));
+(or)
+CREATE TABLE employee(
+emp_id NUMBER, 
+name VARCHAR2(50)
+);
+DESC table_name : u will see table like form.
+  most likely contents like data types,column names
+DESC table_name;
+DESC-->DESCRIPTION
+****************************************************************************
+ALTER-->Change the structure of the object created if required (or) changes not at data level it is at structure level
+RENAME--->It is used to rename existing objects/columns
+DROP-->Is used to delete an object entirely from database
+TRUNCATE-->Is used to clear the content of the table by keeping the structure intact.
+------------------------------------------------------------------------------------
+-TRUNCATE:USED TO CLEAR CONTENT  IN THE TABLE,ONLY DATA WILL BE REMOVED NOT TABLE AND NAVIGATOR
+--SYNTAX:TRUNCATE TABLE table_name
+
+-DROP:USED TO DELETE OR REMOVE AN OBJECT
+--NOT USED IN ORGANISATION BCZ OF LOSS OF DATA ,ALL DATA,TABLE AND IN NAVIGATOR ALSO IT WONT PRESENT.
+---SYNTAX:DROP TABLE table_name
+
+-ALTER:USED TO MAKE CHANGES AT STRUCTURE LEVEL
+--SNYTAX:
+	1.ALTER+ADD:adding a column with name either one or more to existing table
+	--SYNTAX:ALTER TABLE table_name ADD new_col_name datatype;
+	----for more cols:
+		ALTER TABLE table_name ADD(new_col_name datatype,new_col_name datatype);
+
+
+	2.ALTER+MODIFY:used to change the properties of fields created use like quantity ,age
+	--/*why change--?*/ no u think that its sufficient later u also thik it wont
+	----modify varchar2(5) to varchar2(30)
+	-------SYNTAX:ALTER TABLE table_name MODIFY(col_name change_made);
+	------------->ALTER TABLE users MODIFY(EMAIL VARCHAR2(100));
+	------------>if decresedit showerror from 30 to 4 like that 
+	3.ALTER+RENAME:used to rename the columns for existing table
+	----SYNTAX:ALTER TABLE table_name RENAME COLUNM old_col_name TO new_col_name;
+	----------ALTER TABLE table_name RENAME COLUNM EMAIL TO MAIL;
+	**--->RENAME AS STANDALONE :USeD TO ANy NAME OF DATABASE OBJECTS LIKE OLD_OBJ_NAME TO NEW_OBJ_NAME 
+	--->RENAME users TO user_data
+	+++for table to change name : RENAME old_table_name To new_table_name;
+
+	4.ALTER+DROP:used to drop col or cols from the existing table
+	------SYNTAX:ALTER TABLE table_name DROP COLUMN col_name;--> for single col
+	-----> ALTER TABLE table_name DROP (col1,col2,col3....);
+	
+---BY DEFAULT EMPTY COLUMHAS *NULL* AFTER U CREATED NO DATA--->AND IT CAN BE REMOVED NULL BY UPDATE
+these commands can be checked by desc or select commands
+----------------------------------------------------------------------------
+2.DML Commands
+Data manipulation language 
+lets u operate on a data level.
+INSERT-->Used to insert the data into the tables.
+**********************************************************************************
+Sytax:^^^(insert whole or what items to be inserted or wanted to insert at a time only means one time only ,if reinsert same one it creates another so u have two one u inserted before and another u recently inserted with some modification )^^^
+INSERT INTO table_name VALUES(value1,value2.....);
+Ex;
+INSERT INTO employee VALUES(1,'Alice'); --->(string are case sensitive , and in single quotes).
+INSERT INTO employee VALUES(2,'Bob')
+OR
+INSERT INTO consumers(name,email) VALUES('man','asn@34');
+==============================================
+////INSERT HAS AS A FUNCTION INTRODUCED NEWLY//////
+=============================================
+U CAN ADD MANY BY----> THIS SYNTAX ONLY FOR **23AI**NOT OTHERS 
+INSERT INTO employee VALUES
+(1,'Alice'),
+(2,'Bob');
+=====================================================
+order for insertion:
+	INSERT INTO employee(name, id) VALUES(2,'Bob')
+bcz creating a table in way and want to insert i other way like this
+***************************************************************************
+UPDATE--->Update the data in the existing fields.
+DELETE-->Used to delete data.
+SELECT(Sometimes called as DQL)---> Fetch the data from data base objects.
+DQL--DATA QUERY LANGUAGE.
+*******************************************************************************
+*--> bring in all the columns, means display.
+Syntax:^^^(display table or its content)^^^
+SELECT*FROM table_name;
+SELECT col_name1, col_name2 FROM table_name; 
+Ex:
+SELECT * FROM employee;
+SELECT name FROM employee;
+SELECT name FROM employee WHERE ID=1 AND AGE>18;
+SELECT DISTINCT CITY FROM STATION WHERE ID % 2=0 ;
+**************************************************************************
+*"--" USED FOR COMMENTS* -->DOUBLE HYPHEN
+
+
+
+3.TCL Commands
+4.DCL Commands
+
+

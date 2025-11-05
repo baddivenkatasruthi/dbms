@@ -1,0 +1,64 @@
+unit-2:
+========
+entity rEALATIONSHIP MODEELLING
+---------------------------------
+ER MODELLING:
+----------------
+SERVES AS A VISUAL REPRESENTATION FOR UR DATABASE SCHEMA
+PLAN
+ER DIAGRAMS
+--->DRAWIO WEBSITE FRO ER DIAGRAMS
+ENTITY RELATIONSHIPMODEL IS A HIGH LEVEL CONCEPTUAL MODEL,USED TO DEFINE AND DESIGN THE LOGICAL STRUCTURE S OF DATABASE
+
+IT VISUALLY REPRESENT DATA, RELAITONSHIO AND CONSTRAINTS
+ER MODELLING CAN BE DONE ER REALATIOPNSHIPS
+---->
+TERMS USED
+ENTITY 
+ENTITY SET
+ATTRIBUTE
+RELATONSHIP
+11 SET 
+CARDINALITY
+PARTICIPATION
+--------------------------------------------------------------------------------
+1.ENTITY:
+========
+AN ENTITY REPERNSENTS A REAL WORLD OBJECT OR CONCEPT THAT HAVE CAAN HAVE DATA STORED IN IT
+EG:EMPLOYEE,CUSTOMER,ITEM ETC;
+USING A RECTANGLE*
+TYPES
+1.STRONG
+2.WEAK
+3.ASOCIATE
+
+-----------------------------------
+DEPENDENTS DO NOT EXIST WITHOUT EMPLOYEES
+SHOULD BE SET TO PRIMARY KEY
+COMPOSITE PRIMMARY KEY
+EMPLOYEE->STRONG ENTITY
+
+--------------------------
+contest
+question
+user
+realtinships
+user participates in contest
+contest contains questions
+user solves/tries/attempts a question
+--------------SECOND HIGHEST------------------
+SELECT price
+FROM products
+ORDER BY price DESC
+LIMIT 1 OFFSET 1;
+-------------------------------------
+
+
+
+
+
+
+
+
+
+
